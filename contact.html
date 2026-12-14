@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Shina Fashugba's Chambers</title>
+<style>
+:root {
+  --primary: #0f1e36;
+  --primary-light: #1c3358;
+  --accent: #b8860b;
+  --accent-hover: #9a6f08;
+  --bg-light: #f8f9fa;
+  --text-dark: #1f2937;
+  --text-muted: #4b5563;
+  --white: #ffffff;
+  --border: #e5e7eb;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: var(--text-dark);
+  line-height: 1.6;
+  background-color: var(--white);
+  overflow-x: hidden;
+}
+
+header {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+
+.navbar {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.logo img {
+  height: 42px;
+  width: auto;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-weight: 500;
+  position: relative;
+  padding-bottom: 4px;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:not(.btn-nav)::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:not(.btn-nav):hover::after,
+.nav-links a.active::after {
+  width: 100%;
+}
+
+.nav-links a.active {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.btn, .btn-nav {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  background: var(--primary);
+  color: var(--white) !important;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: 2px solid var(--primary);
+  cursor: pointer;
+}
+
+.btn:hover, .btn-nav:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(184, 134, 11, 0.25);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--primary) !important;
+}
+
+.btn-outline:hover {
+  background: var(--primary);
+  color: var(--white) !important;
+  border-color: var(--primary);
+}
+
+.hero {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  color: var(--white);
+  padding: 5rem 1.5rem;
+}
+
+.hero-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.badge {
+  display: inline-block;
+  background: rgba(184, 134, 11, 0.2);
+  color: #f3c65f;
+  padding: 0.35rem 0.85rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  letter-spacing: 0.5px;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  line-height: 1.2;
+  margin-bottom: 1.25rem;
+}
+
+.hero h1 em {
+  color: #f3c65f;
+  font-style: italic;
+}
+
+.hero p {
+  font-size: 1.15rem;
+  color: #e2e8f0;
+  margin-bottom: 2rem;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.hero .btn {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.hero .btn:hover {
+  background: var(--accent-hover);
+}
+
+.hero .btn-outline {
+  border-color: var(--white);
+  color: var(--white) !important;
+}
+
+.hero .btn-outline:hover {
+  background: var(--white);
+  color: var(--primary) !important;
+}
+
+.hero-img img {
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  transition: transform 0.5s ease;
+}
+
+.hero-img img:hover {
+  transform: scale(1.02);
+}
+
+.page-header {
+  background: var(--primary);
+  color: var(--white);
+  padding: 4rem 1.5rem;
+  text-align: center;
+}
+
+.page-header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.page-header p {
+  color: #cbd5e1;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+.section {
+  padding: 4.5rem 1.5rem;
+}
+
+.bg-light {
+  background: var(--bg-light);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-title {
+  margin-bottom: 2.5rem;
+}
+
+.section-title span {
+  color: var(--accent);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+}
+
+.section-title h2 {
+  font-size: 2.1rem;
+  color: var(--primary);
+  margin-top: 0.25rem;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-top: -3rem;
+  position: relative;
+  z-index: 10;
+}
+
+.stat-card {
+  background: var(--white);
+  padding: 1.75rem;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  border-bottom: 4px solid var(--accent);
+  transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-6px);
+}
+
+.stat-card h3 {
+  font-size: 2rem;
+  color: var(--primary);
+  margin-bottom: 0.35rem;
+}
+
+.stat-card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 2rem;
+}
+
+.card {
+  background: var(--white);
+  padding: 2rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  border-top: 4px solid transparent;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.03);
+  transition: all 0.35s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(15, 30, 54, 0.1);
+  border-top-color: var(--accent);
+}
+
+.card h3 {
+  color: var(--primary);
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
+}
+
+.card p {
+  color: var(--text-muted);
+  font-size: 0.98rem;
+}
+
+.team-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.team-img {
+  width: 100%;
+  height: 320px;
+  overflow: hidden;
+  background: #e2e8f0;
+}
+
+.team-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.5s ease;
+}
+
+.team-card:hover .team-img img {
+  transform: scale(1.06);
+}
+
+.team-info {
+  padding: 1.75rem;
+}
+
+.team-role {
+  display: inline-block;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+}
+
+.styled-list {
+  list-style: none;
+}
+
+.styled-list li {
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.styled-list li::before {
+  content: "▪";
+  color: var(--accent);
+  font-size: 1.2rem;
+}
+
+.copy-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-light);
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  margin-top: 0.5rem;
+}
+
+.copy-btn {
+  background: var(--primary);
+  color: var(--white);
+  border: none;
+  padding: 0.35rem 0.85rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background 0.3s ease;
+}
+
+.copy-btn:hover {
+  background: var(--accent);
+}
+
+footer {
+  background: var(--primary);
+  color: #cbd5e1;
+  padding: 3.5rem 1.5rem 2rem;
+}
+
+.footer-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.footer-grid h4 {
+  color: var(--white);
+  margin-bottom: 1rem;
+}
+
+.footer-links {
+  list-style: none;
+}
+
+.footer-links li {
+  margin-bottom: 0.5rem;
+}
+
+.footer-links a {
+  color: #cbd5e1;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #f3c65f;
+}
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: 1.5rem auto 0;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 1.6rem;
+  background: none;
+  border: none;
+  color: var(--primary);
+  cursor: pointer;
+}
+
+@media (max-width: 850px) {
+  .hero-grid, .grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .hero h1 {
+    font-size: 2.3rem;
+  }
+  .menu-toggle {
+    display: block;
+  }
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: var(--white);
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  }
+  .nav-links.open {
+    display: flex;
+  }
+}
+</style>
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="logo">
+        <img src="img/monogram.png" alt="Shina Fashugba's Chambers">
+        <span>Shina Fashugba's Chambers</span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Menu">☰</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="practice-areas.html">Practice Areas</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="contact.html" class="btn-nav">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="page-header">
+    <h1>Speak With the Chambers</h1>
+    <p>Excellence in every legal solution. Reach out to schedule a consultation with our legal team.</p>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2">
+        <div class="card reveal">
+          <h3>Chambers Contact Details</h3>
+          <p style="margin-bottom: 1.5rem;">We are committed to the highest standards of professionalism, integrity, and excellence.</p>
+
+          <div style="margin-bottom: 1.25rem;">
+            <strong>Office Address:</strong>
+            <p>Oshopey Plaza, 17/19 Allen Avenue, Ikeja, Lagos State</p>
+            <a href="https://maps.google.com/?q=Oshopey+Plaza+17+19+Allen+Avenue+Ikeja+Lagos" target="_blank" rel="noopener" style="color: var(--accent); font-weight: 600; text-decoration: none; display: inline-block; margin-top: 0.35rem;">Open in Google Maps →</a>
+          </div>
+
+          <div style="margin-bottom: 1.25rem;">
+            <strong>Telephone:</strong>
+            <div class="copy-row">
+              <span>08035318117</span>
+              <button class="copy-btn" data-copy="08035318117">Copy</button>
+            </div>
+            <div class="copy-row">
+              <span>08023126049</span>
+              <button class="copy-btn" data-copy="08023126049">Copy</button>
+            </div>
+          </div>
+
+          <div>
+            <strong>Email Address:</strong>
+            <div class="copy-row">
+              <span>shinafashugbaschambers@yahoo.com</span>
+              <button class="copy-btn" data-copy="shinafashugbaschambers@yahoo.com">Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <h3>Send an Inquiry</h3>
+          <p style="margin-bottom: 1.25rem;">Fill out the form below to compose an email directly to our chambers.</p>
+          <form action="mailto:shinafashugbaschambers@yahoo.com" method="post" enctype="text/plain" style="display: flex; flex-direction: column; gap: 1rem;">
+            <div>
+              <label style="display: block; font-weight: 600; margin-bottom: 0.3rem;">Full Name</label>
+              <input type="text" name="Name" required style="width: 100%; padding: 0.7rem; border: 1px solid var(--border); border-radius: 5px;">
+            </div>
+            <div>
+              <label style="display: block; font-weight: 600; margin-bottom: 0.3rem;">Phone Number</label>
+              <input type="tel" name="Phone" required style="width: 100%; padding: 0.7rem; border: 1px solid var(--border); border-radius: 5px;">
+            </div>
+            <div>
+              <label style="display: block; font-weight: 600; margin-bottom: 0.3rem;">Practice Area</label>
+              <select name="Practice Area" style="width: 100%; padding: 0.7rem; border: 1px solid var(--border); border-radius: 5px;">
+                <option>Forensic Litigation</option>
+                <option>Banking & Commercial Law</option>
+                <option>Property Law</option>
+                <option>Aviation & Admiralty</option>
+                <option>Arbitration</option>
+                <option>Intellectual Property</option>
+                <option>Corporate Recovery & Insolvency</option>
+                <option>Probate Practice</option>
+                <option>Other Legal Inquiry</option>
+              </select>
+            </div>
+            <div>
+              <label style="display: block; font-weight: 600; margin-bottom: 0.3rem;">Brief Summary of Matter</label>
+              <textarea name="Message" rows="4" required style="width: 100%; padding: 0.7rem; border: 1px solid var(--border); border-radius: 5px;"></textarea>
+            </div>
+            <button type="submit" class="btn">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>Shina Fashugba's Chambers</h4>
+        <p>Oshopey Plaza, 17/19 Allen Avenue, Ikeja, Lagos State.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="practice-areas.html">Practice Areas</a></li>
+          <li><a href="team.html">Our Team</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>Phone: 08035318117 / 08023126049</p>
+        <p>Email: shinafashugbaschambers@yahoo.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Shina Fashugba's Chambers. All rights reserved.
+    </div>
+  </footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // Auto-resolve image path whether img/ is in root or inside "Shina Fashugba’s Chambers/img/"
+  document.querySelectorAll("img").forEach((img) => {
+    const src = img.getAttribute("src");
+    if (src && src.startsWith("img/")) {
+      img.onerror = function() {
+        if (!this.dataset.triedFallback) {
+          this.dataset.triedFallback = "true";
+          this.src = "Shina%20Fashugba%E2%80%99s%20Chambers/" + src;
+        }
+      };
+      // Trigger check if image already failed before listener attached
+      if (img.complete && img.naturalWidth === 0) {
+        img.src = "Shina%20Fashugba%E2%80%99s%20Chambers/" + src;
+      }
+    }
+  });
+
+  const reveals = document.querySelectorAll(".reveal");
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("active");
+      }
+    });
+  }, { threshold: 0.1 });
+
+  reveals.forEach((el) => observer.observe(el));
+
+  const menuBtn = document.getElementById("menu-toggle");
+  const navLinks = document.getElementById("nav-links");
+  if (menuBtn && navLinks) {
+    menuBtn.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+    });
+  }
+
+  const copyButtons = document.querySelectorAll(".copy-btn");
+  copyButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const textToCopy = btn.getAttribute("data-copy");
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        const originalText = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => {
+          btn.textContent = originalText;
+        }, 2000);
+      });
+    });
+  });
+});
+</script>
+</body>
+</html>
